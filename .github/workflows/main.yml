@@ -1,0 +1,49 @@
+name: APTS Backend Dev Deployment to EC2
+
+
+on:
+  push:
+    branches:
+      - dev
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup SSH Access
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.EC2_SSH_KEY }}" > ~/.ssh/id_rsa
+          chmod 600 ~/.ssh/id_rsa
+          ssh-keyscan -H ${{ secrets.EC2_HOST }} >> ~/.ssh/known_hosts
+      - name: Sync Code to EC2 (Preserve venv, media, staticfiles, .env)
+        run: |
+         rsync -az --delete --no-times \
+         --exclude="venv" \
+         --exclude="media" \
+         --exclude="staticfiles" \
+         --exclude=".env" \
+         --exclude=".git" \
+         -e "ssh -i ~/.ssh/id_rsa -o StrictHostKeyChecking=no" \
+         ./ ${{ secrets.EC2_USER }}@${{ secrets.EC2_HOST }}:/home/ec2-user/dev-environment/APTS-DEV-Backend/
+      - name: Run Deployment Commands on EC2
+        run: |
+          ssh  -o StrictHostKeyChecking=no ${{ secrets.EC2_USER }}@${{ secrets.EC2_HOST }} << 'EOF'
+          cd /home/ec2-user/dev-environment/APTS-DEV-Backend/
+          echo "Activating virtual environment (if exists)"
+            if [ -d "venv" ]; then
+              source venv/bin/activate
+            fi
+          echo "Installing dependencies"
+            pip install --upgrade pip
+            pip install -r requirements.txt || true
+          echo "Collecting static files"
+            python3 manage.py collectstatic --noinput || true
+            echo "Restarting Gunicorn service"
+            sudo systemctl restart dev-apts.service
+          echo "Deployment Complete"
+          EOF

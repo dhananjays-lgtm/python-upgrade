@@ -1,0 +1,82 @@
+
+# Environment variables
+.env
+.env.*
+!.env.example
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environment
+venv/
+env/
+ENV/
+.venv/
+
+# Environment variables
+.env
+.env.*
+
+# Django stuff
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+
+# Static & media (optional depending on setup)
+# media/
+staticfiles/
+
+# Migrations (optional - be careful)
+# */migrations/*
+# !*/migrations/__init__.py
+
+# IDEs
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Coverage / testing
+.coverage
+htmlcov/
+.pytest_cache/
+
+# Node (if using frontend tools)
+node_modules/
+
+# Build files
+dist/
+build/
+
+# Secrets
+*.pem
+*.key
+
+# Logs
+*.log
+
+# Docker (if used)
+docker-compose.override.yml
+
+# Celery / Redis
+celerybeat-schedule
+
+# Temporary files
+*.swp
+*.tmp
+
+# PHP legacy app folder (reference only, not part of Python project)
+app/
+
+# Temp/generated files
+schema_test.yaml
+fix_league_views.py
+

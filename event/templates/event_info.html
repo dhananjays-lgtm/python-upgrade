@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% if event %}{{ event.rideName }} - {% endif %}Event Info</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+        }
+
+        /* Banner Section */
+        .banner-section {
+            width: 100%;
+            height: 220px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .banner-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .banner-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 80px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.5));
+        }
+
+        /* Content Section */
+        .content-section {
+            padding: 20px;
+        }
+
+        /* Event Header */
+        .event-header {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            margin-top: -50px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .event-logo {
+            width: 80px;
+            height: 80px;
+            border-radius: 12px;
+            background: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            overflow: hidden;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .event-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .event-logo-placeholder {
+            font-size: 40px;
+        }
+
+        .event-title-section {
+            padding-top: 55px;
+        }
+
+        .event-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 6px;
+            line-height: 1.3;
+        }
+
+        .event-category {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* Info Cards */
+        .info-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+
+        .info-card-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .info-card-content {
+            font-size: 15px;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Date Section */
+        .date-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .date-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .date-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .date-value {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        /* Location Section */
+        .location-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+            color: white;
+        }
+
+        .location-title {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+            opacity: 0.9;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .location-name {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .location-address {
+            font-size: 14px;
+            opacity: 0.9;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        .map-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: white;
+            color: #667eea;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.2s;
+        }
+
+        .map-btn:hover {
+            transform: scale(1.02);
+        }
+
+        /* Contact Section */
+        .contact-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .contact-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 14px;
+        }
+
+        .contact-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+
+        .contact-value {
+            font-size: 13px;
+            color: #333;
+            word-break: break-all;
+        }
+
+        .contact-value a {
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        /* Status Badge */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+
+        .status-active {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .status-finished {
+            background: #fce4ec;
+            color: #c62828;
+        }
+
+        /* Error State */
+        .error-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .error-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        .error-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .error-message {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* College Badge */
+        .college-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #e3f2fd;
+            color: #1565c0;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .event-title {
+                font-size: 18px;
+            }
+
+            .date-section {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-section {
+                grid-template-columns: 1fr;
+            }
+
+            .banner-section {
+                height: 180px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        {% if error %}
+            <!-- Error State -->
+            <div class="error-container">
+                <div class="error-icon">😕</div>
+                <h2 class="error-title">Oops!</h2>
+                <p class="error-message">{{ error }}</p>
+            </div>
+        {% elif event %}
+            <!-- Banner -->
+            <div class="banner-section">
+                {% if event.rideBanner %}
+                    <img src="{{ event.rideBanner }}" alt="{{ event.rideName }}" class="banner-image">
+                {% endif %}
+                <div class="banner-overlay"></div>
+            </div>
+
+            <!-- Content -->
+            <div class="content-section">
+                <!-- Event Header -->
+                <div class="event-header">
+                    <div class="event-logo">
+                        {% if event.rideLogo %}
+                            <img src="{{ event.rideLogo }}" alt="{{ event.rideName }}">
+                        {% else %}
+                            <span class="event-logo-placeholder">📅</span>
+                        {% endif %}
+                    </div>
+                    <div class="event-title-section">
+                        <h1 class="event-title">
+                            {{ event.rideName }}
+                            {% if event.finished %}
+                                <span class="status-badge status-finished">● Finished</span>
+                            {% elif event.status == 1 %}
+                                <span class="status-badge status-active">● Active</span>
+                            {% endif %}
+                        </h1>
+                        {% if event.event_category %}
+                            <span class="event-category">{{ event.event_category }}</span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- College Badge -->
+                {% if location and location.collegeName %}
+                    <div class="college-badge">🏫 {{ location.collegeName }}</div>
+                {% endif %}
+
+                <!-- Date Section -->
+                <div class="date-section" style="margin-top: 20px;">
+                    <div class="date-card">
+                        <div class="date-label">📅 Start Date</div>
+                        <div class="date-value">{{ event.startedDate|default:'Not specified' }}</div>
+                    </div>
+                    <div class="date-card">
+                        <div class="date-label">🏁 End Date</div>
+                        <div class="date-value">{{ event.endDate|default:'Not specified' }}</div>
+                    </div>
+                </div>
+
+                <!-- About Section -->
+                {% if event.about %}
+                    <div class="info-card">
+                        <div class="info-card-title">📝 About Event</div>
+                        <div class="info-card-content">{{ event.about }}</div>
+                    </div>
+                {% endif %}
+
+                <!-- Location Section -->
+                {% if location and location.eventLocation %}
+                    <div class="location-card">
+                        <div class="location-title">📍 Event Location</div>
+                        <div class="location-name">{{ location.eventLocation }}</div>
+                        {% if location.address %}
+                            <div class="location-address">{{ location.address }}</div>
+                        {% endif %}
+                        {% if location.locationMap %}
+                            <a href="{{ location.locationMap }}" target="_blank" class="map-btn">
+                                🗺️ Open in Maps
+                            </a>
+                        {% endif %}
+                    </div>
+                {% endif %}
+
+                <!-- Contact Section -->
+                {% if location and location.contactDetail or location and location.facultyEmail or location and location.POC %}
+                    <div class="contact-section">
+                        {% if location.POC %}
+                            <div class="contact-card">
+                                <div class="contact-label">👤 Point of Contact</div>
+                                <div class="contact-value">{{ location.POC }}</div>
+                            </div>
+                        {% endif %}
+                        {% if location.contactDetail %}
+                            <div class="contact-card">
+                                <div class="contact-label">📞 Contact</div>
+                                <div class="contact-value">
+                                    <a href="tel:{{ location.contactDetail }}">{{ location.contactDetail }}</a>
+                                </div>
+                            </div>
+                        {% endif %}
+                        {% if location.facultyEmail %}
+                            <div class="contact-card" style="grid-column: span 2;">
+                                <div class="contact-label">✉️ Email</div>
+                                <div class="contact-value">
+                                    <a href="mailto:{{ location.facultyEmail }}">{{ location.facultyEmail }}</a>
+                                </div>
+                            </div>
+                        {% endif %}
+                    </div>
+                {% endif %}
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>

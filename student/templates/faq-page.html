@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APTS — FAQs</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+  :root {
+    --bg: #f5f3ef;
+    --surface: #ffffff;
+    --accent: #5008b5;
+    --accent2: #e8401c;
+    --text-primary: #111111;
+    --text-secondary: #555550;
+    --text-muted: #99998f;
+    --border: #e0ddd6;
+    --tag-bg: #5008b5;
+    --tag-text: #ffffff;
+  }
+ 
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    min-height: 100vh;
+    padding: 0;
+  }
+ 
+  /* ── Header ── */
+  header {
+    background: var(--accent);
+    color: #fff;
+    padding: 80px 40px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+ 
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 260px; height: 260px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 30px;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+ 
+  .header-inner {
+    max-width: 820px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+    text-align: center;
+  }
+ 
+  header h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(36px, 5vw, 48px);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+  }
+ 
+  header p {
+    font-size: 16px;
+    color: rgba(255,255,255,0.7);
+    font-weight: 400;
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+ 
+  /* ── Main ── */
+  main {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+ 
+  /* ── FAQ Item ── */
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+ 
+  .faq-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+ 
+  .faq-item:hover {
+    border-color: #c8c5be;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+  }
+ 
+  .faq-item.open {
+    border-color: var(--accent);
+    box-shadow: 0 4px 24px rgba(26,26,46,0.1);
+  }
+ 
+  .faq-trigger {
+    width: 100%;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 22px 24px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    text-align: left;
+  }
+ 
+  .q-badge {
+    flex-shrink: 0;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    padding: 4px 9px;
+    border-radius: 4px;
+    margin-top: 1px;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+  }
+ 
+  .faq-item.open .q-badge {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+ 
+  .faq-question {
+    flex: 1;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-primary);
+    line-height: 1.5;
+    font-family: 'DM Sans', sans-serif;
+  }
+ 
+  .faq-icon {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    color: var(--text-muted);
+    transition: transform 0.3s ease, color 0.2s;
+    margin-top: 2px;
+  }
+  .faq-item.open .faq-icon {
+    transform: rotate(180deg);
+    color: var(--accent);
+  }
+ 
+  .faq-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+ 
+  .faq-body-inner {
+    padding: 0 24px 24px 64px;
+  }
+ 
+  .faq-divider {
+    height: 1px;
+    background: var(--border);
+    margin-bottom: 18px;
+  }
+ 
+  .faq-answer {
+    font-size: 14.5px;
+    color: var(--text-secondary);
+    line-height: 1.75;
+    font-weight: 300;
+  }
+ 
+  .faq-answer strong {
+    color: var(--text-primary);
+    font-weight: 500;
+  }
+ 
+  .faq-answer code {
+    font-family: 'Courier New', monospace;
+    font-size: 12.5px;
+    background: #f0eee9;
+    color: var(--accent);
+    padding: 2px 7px;
+    border-radius: 4px;
+    border: 1px solid #e0ddd6;
+  }
+ 
+  /* Steps */
+  .steps {
+    list-style: none;
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+ 
+  .steps li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+ 
+  .step-num {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    background: var(--accent);
+    color: #fff;
+    font-family: 'Syne', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+  }
+ 
+  /* Mandatory badge */
+  .mandatory-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #fff3f0;
+    color: #c0320d;
+    border: 1px solid #f5c4b8;
+    font-size: 11px;
+    font-weight: 600;
+    font-family: 'Syne', sans-serif;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+  }
+  .mandatory-badge svg { width: 12px; height: 12px; }
+ 
+  /* ── Footer ── */
+  footer {
+    text-align: center;
+    padding: 48px 32px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+    line-height: 1.6;
+  }
+  
+  footer strong {
+    color: var(--text-primary);
+    font-weight: 500;
+  }
+ 
+  @media (max-width: 600px) {
+    header { padding: 40px 20px 36px; }
+    main { padding: 32px 16px 60px; }
+    .faq-trigger { padding: 18px 16px; }
+    .faq-body-inner { padding: 0 16px 20px 52px; }
+  }
+</style>
+</head>
+<body>
+ 
+<header>
+  <div class="header-inner">
+    <h1>APTS FAQs</h1>
+  </div>
+</header>
+ 
+<main>
+  <div class="faq-list">
+ 
+    <!-- Q1 -->
+    <div class="faq-item" id="q1">
+      <button class="faq-trigger" onclick="toggle('q1')">
+        
+        <span class="q-badge">Q1</span>
+        <span class="faq-question">I am not able to receive the OTP. What should I do?</span>
+        <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="faq-body">
+        <div class="faq-body-inner">
+          <div class="faq-divider"></div>
+          <p class="faq-answer">Ensure you enter your mobile number correctly and check your email — including the <strong>spam/junk folder</strong> — for the OTP. If you still do not receive it, contact your college coordinator, who can update your registered email ID in the APTS dashboard. After the update, try logging in again.</p>
+        </div>
+      </div>
+    </div>
+ 
+    <!-- Q2 -->
+    <div class="faq-item" id="q2">
+      <button class="faq-trigger" onclick="toggle('q2')">
+        <span class="q-badge">Q2</span>
+        <span class="faq-question">Which email ID will I receive the OTP on?</span>
+        <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="faq-body">
+        <div class="faq-body-inner">
+          <div class="faq-divider"></div>
+          <p class="faq-answer">The OTP will be sent to your <strong>registered email ID</strong> in the APTS system. If you are unsure which email ID is registered, contact your college coordinator for confirmation or to request an update.</p>
+        </div>
+      </div>
+    </div>
+ 
+    <!-- Q3 -->
+    <div class="faq-item" id="q3">
+      <button class="faq-trigger" onclick="toggle('q3')">
+        <span class="q-badge">Q3</span>
+        <span class="faq-question">What should I do if I am not able to see the VTU tile in Campus.Life?</span>
+        <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="faq-body">
+        <div class="faq-body-inner">
+          <div class="faq-divider"></div>
+          <p class="faq-answer">If you are not able to find the <strong>VTU tile</strong>, please contact your college coordinator. They will verify your details and help resolve the issue.</p>
+        </div>
+      </div>
+    </div>
+ 
+    <!-- Q4 -->
+    <div class="faq-item" id="q4">
+      <button class="faq-trigger" onclick="toggle('q4')">
+        <span class="q-badge">Q4</span>
+        <span class="faq-question">How can I join an event?</span>
+        <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="faq-body">
+        <div class="faq-body-inner">
+          <div class="faq-divider"></div>
+          <p class="faq-answer">Follow these steps to join an event:</p>
+          <ul class="steps">
+            <li><span class="step-num">1</span><span>Go to <code>My Campus</code> tab → select <code>VTU</code> → open <code>Events</code></span></li>
+            <li><span class="step-num">2</span><span>Choose an event and copy the event join code</span></li>
+            <li><span class="step-num">3</span><span>Enter the code via <code>Join Event</code> on the Home page, or through <code>Menu → Join Clubs/Event</code></span></li>
+            <li><span class="step-num">4</span><span>Once joined, the event will appear in your <code>My Events</code> page</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+ 
+    <!-- Q5 -->
+    <div class="faq-item" id="q5">
+      <button class="faq-trigger" onclick="toggle('q5')">
+        <span class="q-badge">Q5</span>
+        <span class="faq-question">Where can I view my volunteering records?</span>
+        <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="faq-body">
+        <div class="faq-body-inner">
+          <div class="faq-divider"></div>
+          <p class="faq-answer">All your volunteering details are available in the <code>Volunteering Journey</code> section — including <strong>check-in, check-out, joined events, duration,</strong> and your overall activity history.</p>
+        </div>
+      </div>
+    </div>
+ 
+    <!-- Q6 -->
+    <div class="faq-item" id="q6">
+      <button class="faq-trigger" onclick="toggle('q6')">
+        <span class="q-badge">Q6</span>
+        <span class="faq-question">How do I check-in and check-out for an event?</span>
+        <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="faq-body">
+        <div class="faq-body-inner">
+          <div class="faq-divider"></div>
+          <p class="faq-answer">After joining an event, go to <code>My Events</code> and select the event. Inside the event:</p>
+          <ul class="steps">
+            <li><span class="step-num">1</span><span>Use the <code>Check-in</code> tile — scan the QR code to record your <strong>start time</strong></span></li>
+            <li><span class="step-num">2</span><span>Use the <code>Check-out</code> tile — scan the same QR code to record your <strong>end time</strong></span></li>
+            <li><span class="step-num">3</span><span>Your total volunteering hours are calculated based on this duration</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+ 
+    <!-- Q7 -->
+    <div class="faq-item" id="q7">
+      <button class="faq-trigger" onclick="toggle('q7')">
+        <span class="q-badge">Q7</span>
+        <span class="faq-question">Is it mandatory to upload photos or videos for volunteering activities?</span>
+        <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="faq-body">
+        <div class="faq-body-inner">
+          <div class="faq-divider"></div>
+          <div class="mandatory-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            Mandatory
+          </div>
+          <p class="faq-answer">Yes, students <strong>must upload photos and/or videos</strong> with geo-tagged location details as proof of participation. This is required for activity validation and cannot be skipped.</p>
+        </div>
+      </div>
+    </div>
+ 
+  </div>
+</main>
+ 
+<footer>
+  <strong>Need Additional Assistance?</strong><br>
+  Please contact your college coordinator for further support or to resolve any issues not covered in this FAQ.
+</footer>
+ 
+<script>
+  function toggle(id) {
+    const item = document.getElementById(id);
+    const body = item.querySelector('.faq-body');
+    const isOpen = item.classList.contains('open');
+ 
+    // Close all
+    document.querySelectorAll('.faq-item.open').forEach(el => {
+      el.classList.remove('open');
+      el.querySelector('.faq-body').style.maxHeight = '0';
+    });
+ 
+    // Open clicked if it was closed
+    if (!isOpen) {
+      item.classList.add('open');
+      body.style.maxHeight = body.scrollHeight + 'px';
+    }
+  }
+</script>
+ 
+</body>
+</html>

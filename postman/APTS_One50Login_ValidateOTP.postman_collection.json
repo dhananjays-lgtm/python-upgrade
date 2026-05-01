@@ -1,0 +1,1484 @@
+{
+  "info": {
+    "name": "APTS All APIs Complete",
+    "_postman_id": "apts-all-apis-complete",
+    "description": "All PHP to Python converted APIs. Base URL: base_url variable.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Accounts",
+      "item": [
+        {
+          "name": "1.1 one50Login Login OTP",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/accounts/one50login/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "accounts",
+                "one50login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mobileNumber\": \"9876543210\",\n  \"code\": \"91\",\n  \"type\": \"login\",\n  \"whichapp\": \"campuslife\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "1.2 one50Login Register OTP",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/accounts/one50login/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "accounts",
+                "one50login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mobileNumber\": \"9876543210\",\n  \"code\": \"91\",\n  \"type\": \"register\",\n  \"emailID\": \"user@example.com\",\n  \"whichapp\": \"campuslife\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "1.3 one50Login issueList",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/accounts/one50login/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "accounts",
+                "one50login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mobileNumber\": \"9876543210\",\n  \"code\": \"91\",\n  \"type\": \"issueList\",\n  \"issueList\": \"Did not receive OTP\",\n  \"whichapp\": \"campuslife\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "1.4 validateOTP Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/accounts/validateotp/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "accounts",
+                "validateotp"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mobileNumber\": \"9876543210\",\n  \"generatedOTP\": \"888602\",\n  \"type\": \"login\",\n  \"code\": \"91\",\n  \"id\": \"device-token\",\n  \"os\": \"Android\",\n  \"uuid\": \"uuid-001\",\n  \"whichapp\": \"campuslife\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "1.5 validateOTP Register",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/accounts/validateotp/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "accounts",
+                "validateotp"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mobileNumber\": \"9876543210\",\n  \"generatedOTP\": \"888602\",\n  \"type\": \"register\",\n  \"firstName\": \"John\",\n  \"lastName\": \"Doe\",\n  \"code\": \"91\",\n  \"emailID\": \"john@example.com\",\n  \"id\": \"device-token\",\n  \"os\": \"Android\",\n  \"uuid\": \"uuid-002\",\n  \"dob\": \"1995-06-15\",\n  \"location\": \"Bengaluru\",\n  \"whichapp\": \"campuslife\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "1.6 Timeline myActivities",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/accounts/timelineactivities/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "accounts",
+                "timelineactivities"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rider_id\": 1001,\n  \"user_id\": 1001,\n  \"activity\": \"\",\n  \"key\": \"myActivities\",\n  \"departmentID\": \"\",\n  \"whichapp\": \"campuslife\",\n  \"page\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "1.7 Timeline leaderBoard",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/accounts/timelineactivities/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "accounts",
+                "timelineactivities"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rider_id\": 1001,\n  \"user_id\": 1001,\n  \"activity\": \"Walking\",\n  \"key\": \"leaderBoard\",\n  \"departmentID\": \"\",\n  \"whichapp\": \"campuslife\",\n  \"page\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "1.8 Timeline menu",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/accounts/timelineactivities/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "accounts",
+                "timelineactivities"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rider_id\": 1001,\n  \"user_id\": 1001,\n  \"activity\": \"\",\n  \"key\": \"menu\",\n  \"departmentID\": \"\",\n  \"whichapp\": \"campuslife\",\n  \"page\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "1.9 Save Activity Walking",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/accounts/saveactivity/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "accounts",
+                "saveactivity"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rider_id\": 1001,\n  \"challengeID\": \"Myactivity\",\n  \"rideMode\": \"Walking\",\n  \"speed\": \"5.2\",\n  \"avgSpeed\": \"4.8\",\n  \"distance\": \"3.5\",\n  \"elapsedTime\": \"00:42:00\",\n  \"movingTime\": \"00:40:00\",\n  \"startTime\": \"2026-04-30 07:00:00\",\n  \"endTime\": \"2026-04-30 07:42:00\",\n  \"latitude\": \"[]\",\n  \"longitude\": \"[]\",\n  \"altitude\": \"[]\",\n  \"speedArray\": \"[]\",\n  \"locTime\": \"[]\",\n  \"pauseResumeArray\": \"[]\",\n  \"analysisDuration\": \"[]\",\n  \"analysisDistance\": \"[]\",\n  \"analysisSpeed\": \"[]\",\n  \"analysisTime\": \"[]\",\n  \"activityName\": \"Morning Walk\",\n  \"description\": \"\",\n  \"cadence\": \"0\",\n  \"avgCadence\": \"0\",\n  \"pedSteps\": \"5000\",\n  \"accessType\": \"public\",\n  \"mapRestrict\": \"no\",\n  \"dataRestrict\": \"no\",\n  \"uuid\": \"uuid-001\",\n  \"deviceInfo\": \"Android\",\n  \"appVersion\": \"5.0\",\n  \"aiFlag\": \"0\",\n  \"sets\": \"0\",\n  \"pace\": \"0\",\n  \"myScore\": \"0\",\n  \"activityBased\": \"\",\n  \"activitySubMode\": \"\",\n  \"analysis\": \"\",\n  \"whichapp\": \"campuslife\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "1.10 Update Profile",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/accounts/updateprofile/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "accounts",
+                "updateprofile"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rider_id\": 1001,\n  \"firstName\": \"John\",\n  \"lastName\": \"Doe\",\n  \"displayName\": \"John D\",\n  \"organization\": \"APTS\",\n  \"mobileNumber\": \"9876543210\",\n  \"weight\": \"70\",\n  \"height\": \"175\",\n  \"gender\": \"Male\",\n  \"dob\": \"1995-06-15\",\n  \"email\": \"john@example.com\",\n  \"country\": \"India\",\n  \"state\": \"Karnataka\",\n  \"district\": \"Bengaluru Urban\",\n  \"taluk\": \"Bengaluru North\",\n  \"city\": \"Bengaluru\",\n  \"pincode\": \"560001\",\n  \"operation\": \"update\",\n  \"privacy\": \"public\",\n  \"building\": \"\",\n  \"community\": \"\",\n  \"levelHide\": \"0\",\n  \"address\": \"\",\n  \"otherCity\": \"\",\n  \"lichessID\": \"\",\n  \"location\": \"Bengaluru\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "1.11 Delete Activity",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/accounts/deleteactivity/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "accounts",
+                "deleteactivity"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"activityID\": 12345,\n  \"activityMode\": \"Walking\",\n  \"rider_id\": 1001,\n  \"whichapp\": \"campuslife\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "1.12 Update Activity Mode",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/accounts/updateactivitymode/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "accounts",
+                "updateactivitymode"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rider_id\": 1001,\n  \"activityID\": 12345,\n  \"activityMode\": \"Running\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "1.13 Update Privacy Status",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/accounts/updateprivacy/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "accounts",
+                "updateprivacy"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"activityID\": 12345,\n  \"mapRestrict\": \"no\",\n  \"dataRestrict\": \"no\",\n  \"activityName\": \"Morning Walk\",\n  \"description\": \"Great walk!\",\n  \"flagDuplicate\": \"0\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "1.14 Step Profile Reqs",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/accounts/stepprofile/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "accounts",
+                "stepprofile"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rider_id\": 1001,\n  \"weight\": \"70\",\n  \"height\": \"175\",\n  \"gender\": \"Male\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "1.15 My Total Activities",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/accounts/totalactivities/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "accounts",
+                "totalactivities"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rider_id\": 1001\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. League",
+      "item": [
+        {
+          "name": "2.1 League Listing Default",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/league/listing/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "league",
+                "listing"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mobileNumber\": \"9876543210\",\n  \"rider_id\": 1001,\n  \"whichapp\": \"campuslife\",\n  \"page\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "2.2 League Listing Carelon",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/league/listing/carelon/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "league",
+                "listing",
+                "carelon"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mobileNumber\": \"9876543210\",\n  \"rider_id\": 1001,\n  \"page\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "2.3 League Listing Ontropi",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/league/listing/ontropi/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "league",
+                "listing",
+                "ontropi"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mobileNumber\": \"9876543210\",\n  \"rider_id\": 1001,\n  \"page\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "2.4 League Listing Campuslife",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/league/listing/campuslife/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "league",
+                "listing",
+                "campuslife"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mobileNumber\": \"9876543210\",\n  \"rider_id\": 1001,\n  \"page\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "2.5 Sub Departments",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/league/subdepartments/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "league",
+                "subdepartments"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventID\": \"CAMPUSLIFEMASTER2024\",\n  \"riderID\": 1001,\n  \"masterLeague\": 0,\n  \"whichapp\": \"campuslife\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "2.6 Post Images Videos",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/league/post/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "league",
+                "post"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"riderID\": 1001,\n  \"eventID\": \"CAMPUSLIFEMASTER2024\",\n  \"departmentID\": \"\",\n  \"label1Value\": \"\",\n  \"label2Value\": \"\",\n  \"label3Value\": \"\",\n  \"label4Value\": \"\",\n  \"otherCity\": \"\",\n  \"label5Value\": \"\",\n  \"description\": \"My story\",\n  \"category\": \"post\",\n  \"title\": \"Story Title\",\n  \"whichapp\": \"campuslife\",\n  \"sequence\": [],\n  \"saveasdraft\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "2.7 Scan Activity",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/league/scan/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "league",
+                "scan"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventID\": \"CAMPUSLIFEMASTER2024\",\n  \"departmentID\": \"DEPT001\",\n  \"riderID\": 1001,\n  \"qrCode\": \"QR123456\",\n  \"whichapp\": \"campuslife\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "2.8 Follow Request Tile",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/league/follow/requesttile/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "league",
+                "follow",
+                "requesttile"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"follower\": \"9876543210\",\n  \"rider_id\": 1001,\n  \"challengeID\": \"CAMPUSLIFEMASTER2024\",\n  \"whichapp\": \"campuslife\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "2.9 Search People",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/league/follow/searchpeople/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "league",
+                "follow",
+                "searchpeople"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mobileNumbers\": \"\",\n  \"follower\": \"9876543210\",\n  \"whichapp\": \"campuslife\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "2.10 Fetch Follow Requests",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/league/follow/requests/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "league",
+                "follow",
+                "requests"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"following\": \"9876543210\",\n  \"whichapp\": \"campuslife2\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "2.11 Social Media Content",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/league/socialmedia/content/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "league",
+                "socialmedia",
+                "content"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"challengeID\": \"CAMPUSLIFEMASTER2024\",\n  \"departmentID\": \"\",\n  \"rider_id\": 1001,\n  \"tile\": \"invite\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "2.12 Fetch Reward Data All",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/league/rewards/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "league",
+                "rewards"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"riderID\": 1001,\n  \"category\": \"all\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "2.13 Fetch Reward Data Voucher",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/league/rewards/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "league",
+                "rewards"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"riderID\": 1001,\n  \"category\": \"voucher\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "2.14 Fetch League Details",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/league/details/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "league",
+                "details"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"riderID\": 1001,\n  \"activityType\": \"Walking\",\n  \"eventID\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "2.15 My Trophies",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/league/trophies/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "league",
+                "trophies"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rider_id\": 1001\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "2.16 Image Feeds",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/league/imagefeeds/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "league",
+                "imagefeeds"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventID\": \"CAMPUSLIFEMASTER2024\",\n  \"riderID\": 1001,\n  \"departmentID\": \"DEPT001\",\n  \"key\": \"\",\n  \"searchID\": \"\",\n  \"whichapp\": \"campuslife\",\n  \"page\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Tambola",
+      "item": [
+        {
+          "name": "3.1 Get Ticket",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/tambola/ticket/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "tambola",
+                "ticket"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventID\": \"CARELONMASTER2023\",\n  \"departmentID\": \"\",\n  \"riderID\": 1001\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "3.2 Capture Strike",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/tambola/strikes/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "tambola",
+                "strikes"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventID\": \"CARELONMASTER2023\",\n  \"departmentID\": \"\",\n  \"riderID\": 1001,\n  \"ticketID\": 14,\n  \"number\": 42,\n  \"rowID\": \"row1\",\n  \"cellID\": \"cell3\",\n  \"gameID\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "3.3 Claim Win JD5",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/tambola/claim/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "tambola",
+                "claim"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventID\": \"CARELONMASTER2023\",\n  \"departmentID\": \"\",\n  \"riderID\": 1001,\n  \"ticketID\": 14,\n  \"number\": 0,\n  \"rowID\": \"\",\n  \"gameID\": 1,\n  \"btnID\": \"JD5\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "3.4 Claim Win FHOUSE",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/tambola/claim/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "tambola",
+                "claim"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventID\": \"CARELONMASTER2023\",\n  \"departmentID\": \"\",\n  \"riderID\": 1001,\n  \"ticketID\": 14,\n  \"number\": 0,\n  \"rowID\": \"\",\n  \"gameID\": 1,\n  \"btnID\": \"FHOUSE\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "3.5 Claim Win TROW",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/tambola/claim/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "tambola",
+                "claim"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventID\": \"CARELONMASTER2023\",\n  \"departmentID\": \"\",\n  \"riderID\": 1001,\n  \"ticketID\": 14,\n  \"number\": 0,\n  \"rowID\": \"\",\n  \"gameID\": 1,\n  \"btnID\": \"TROW\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "3.6 Claim Win MROW",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/tambola/claim/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "tambola",
+                "claim"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventID\": \"CARELONMASTER2023\",\n  \"departmentID\": \"\",\n  \"riderID\": 1001,\n  \"ticketID\": 14,\n  \"number\": 0,\n  \"rowID\": \"\",\n  \"gameID\": 1,\n  \"btnID\": \"MROW\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "3.7 Claim Win BROW",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/tambola/claim/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "tambola",
+                "claim"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventID\": \"CARELONMASTER2023\",\n  \"departmentID\": \"\",\n  \"riderID\": 1001,\n  \"ticketID\": 14,\n  \"number\": 0,\n  \"rowID\": \"\",\n  \"gameID\": 1,\n  \"btnID\": \"BROW\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "3.8 Claim Win QCORN",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/tambola/claim/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "tambola",
+                "claim"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventID\": \"CARELONMASTER2023\",\n  \"departmentID\": \"\",\n  \"riderID\": 1001,\n  \"ticketID\": 14,\n  \"number\": 0,\n  \"rowID\": \"\",\n  \"gameID\": 1,\n  \"btnID\": \"QCORN\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "3.9 Exit Game",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/tambola/exit/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "tambola",
+                "exit"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventID\": \"CARELONMASTER2023\",\n  \"departmentID\": \"\",\n  \"riderID\": 1001,\n  \"ticketID\": 14,\n  \"gameID\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "3.10 Tambola Winners",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/tambola/winners/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "tambola",
+                "winners"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventID\": \"CARELONMASTER2023\",\n  \"departmentID\": \"\",\n  \"riderID\": 1001,\n  \"ticketID\": 14,\n  \"gameID\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "3.11 Number Grid",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/tambola/numbergrid/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "tambola",
+                "numbergrid"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventID\": \"CARELONMASTER2023\",\n  \"departmentID\": \"\",\n  \"riderID\": 1001,\n  \"ticketID\": 14,\n  \"gameID\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Cricket",
+      "item": [
+        {
+          "name": "4.1 Fetch Players By Team",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/cricket/players/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "cricket",
+                "players"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventID\": \"CRICKET2024\",\n  \"teamID\": \"TEAM001\",\n  \"type\": \"batting\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "4.2 Fetch Players All Batting",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/cricket/players/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "cricket",
+                "players"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventID\": \"CRICKET2024\",\n  \"teamID\": \"\",\n  \"type\": \"batting\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "4.3 Fetch Players All Bowling",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/cricket/players/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "cricket",
+                "players"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventID\": \"CRICKET2024\",\n  \"teamID\": \"\",\n  \"type\": \"bowling\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
